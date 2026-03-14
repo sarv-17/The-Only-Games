@@ -1,0 +1,134 @@
+import random
+Mod = True
+con= 0
+
+while Mod==True:
+
+        morse_dict = {
+                                ".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E",
+                                "..-.": "F", "--.": "G", "....": "H", "..": "I", ".---": "J",
+                                "-.-": "K", ".-..": "L", "--": "M", "-.": "N", "---": "O",
+                                ".--.": "P", "--.-": "Q", ".-.": "R", "...": "S", "-": "T",
+                                "..-": "U", "...-": "V", ".--": "W", "-..-": "X", "-.--": "Y",
+                                "--..": "Z",
+                                "-----": "0", ".----": "1", "..---": "2", "...--": "3",
+                                "....-": "4", ".....": "5", "-....": "6", "--...": "7",
+                                "---..": "8", "----.": "9",
+                                "/": " "
+                                }
+        print("Welcome to the Game Selector!")
+        print("Please choose a game to play:\n1. Morse Code Translator(mct)\n2. Calculator\n3. Memory Game \n The score of the games will be shown at the end of the games")
+
+
+        
+        
+        gamechoice = input("Enter the number of your choice: ")
+
+        if gamechoice == "1":
+                        super = "mct"  
+        elif gamechoice == "2":
+                        super = "calculator"  
+        elif gamechoice == "3":
+                        super = "memory game"
+
+
+        if super == "mct":
+                                print("welcome to the morse code transalater")
+                                
+                                
+                                t = []
+                                text = input("Enter morse code (separate letters with spaces)  . Also dont use periods or any other punctuation marks to prevent glitches: ")
+                                letters = text.split(" ")
+                                for letter in letters:
+
+                                        if letter in morse_dict:
+                                                t.append(morse_dict[letter])
+                                        else:
+                                                t.append("?")
+                              
+                                
+                                
+                                        
+                                print("The translated text is:", "".join(t))
+                                input("Press r to return to the main menu...")
+                                if input=="r":
+                                        Mod=False
+
+
+
+
+
+
+
+        elif super == "memory game":
+                        mem = True
+                        while mem==True:
+                                aray=[]
+                                aray2=[]
+                                print("welcome to the memory game")
+                                print("In this game, you will be shown a sequence of numbers. \n You need to remember the sequence and enter it correctly to win.\n Type the numbers in this format:12345...")
+                                input("Press enter to start the game")
+                                for i in range(5):
+                                        i=random.randint(0,9)
+                                        aray.append(i)
+
+                                
+                                print("The numbers are:", aray)
+                                input("Press enter when you are ready to enter the numbers")
+                                user_input = input("Enter the numbers in the correct order. dont forget the space   ")
+                                print(aray)
+                                
+                                print(".\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
+
+                                print("Do not cheat")
+                                for i in range(5):
+                                        num = int(input("Enter the number: "))
+                                        aray2.append(num)
+                                                                                  
+
+                                
+                                if aray2==aray:
+                                        print("Congratulations! You entered the correct sequence and won the game!")
+                                        con+=1
+                                        print("Your score is:", con)    
+                                else:
+                                        print(" incorrect. The correct numbers were:", aray)
+                                        print("Your score is:", con)
+
+                                input("type r to exit the game.")
+                                if input=="r":
+                                        memo=False
+
+
+        elif super == "calculator":
+                        print("welcome to the calculator")
+                        print("In this web, you can perform basic math .")
+                        input("Press enter to start the game.")
+                        num1 = float(input("Enter the first number: "))
+                        operator = input("Enter the operator (+, -, *, /, ^): ")
+                        num2 = float(input("Enter the second number: "))
+                        if operator == "+":
+                                result = num1 + num2
+                        elif operator == "-":
+                                result = num1 - num2
+                        elif operator == "*":
+                                result = num1 * num2
+                        elif operator == "/":
+                                if num2 != 0:
+                                        result = num1 / num2
+                                else:
+                                        print("Error: Division by zero is Undifined")
+                                        result = None
+                        elif operator == "^":
+                                result = num1 ** num2
+                        else:
+                                print("Invalid operator. Please use +, -, *, /, or ^.")
+                                result = None
+                
+                        if result is not None:
+                                print("The result is:", result)
+                
+                        input("type r to exit the game...")
+                        if input=="r":
+                                                Mod=False
+
